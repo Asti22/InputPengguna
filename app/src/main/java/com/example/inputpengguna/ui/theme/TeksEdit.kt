@@ -3,12 +3,14 @@ package com.example.inputpengguna.ui.theme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -25,15 +27,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.inputpengguna.R
 
 @Composable
-fun FormDataDiri(modifier: Modifier) {
-    // variable-variable untuk mengingat nilai masukan dari keyboard
-    var textNama by remember { mutableStateOf(" ") }
-    var textAlamat by remember { mutableStateOf(" ") }
+fun FormDataDiri(modifier: Modifier = Modifier) {
+    // Variabel untuk input user
+    var textNama by remember { mutableStateOf("") }
+    var textAlamat by remember { mutableStateOf("") }
     var textJK by remember { mutableStateOf("") }
 
-    // variable-variable untuk menyimpan data yang diperoleh
+    // Variabel untuk hasil
     var nama by remember { mutableStateOf("") }
     var alamat by remember { mutableStateOf("") }
     var jenis by remember { mutableStateOf("") }
@@ -41,20 +44,21 @@ fun FormDataDiri(modifier: Modifier) {
     val gender: List<String> = listOf("Laki-Laki", "Perempuan")
 
     Column(
-        modifier = Modifier.padding(top = 50.dp),
+        modifier = modifier.padding(top = 50.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Input nama
         OutlinedTextField(
             value = textNama,
             singleLine = true,
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.width(250.dp),
             label = { Text(text = "Nama Lengkap") },
-            onValueChange = {
-                textNama = it
-            }
+            onValueChange = { textNama = it }
         )
+
+        // Pilihan jenis kelamin
         Row {
             gender.forEach { item ->
                 Row(
@@ -72,28 +76,29 @@ fun FormDataDiri(modifier: Modifier) {
                 }
             }
         }
+
+        // Input alamat
         OutlinedTextField(
             value = textAlamat,
             singleLine = true,
-            modifier = Modifier.width(width = 250.dp),
-            label = { Text(text = "Nama Lengkap") },
-            onValueChange = {
-                textAlamat = it
-            }
-
+            modifier = Modifier.width(250.dp),
+            label = { Text(text = "Alamat") },
+            onValueChange = { textAlamat = it }
         )
+
+        // Garis pemisah
         HorizontalDivider(
             modifier = Modifier.padding(
                 bottom = dimensionResource(id = R.dimen.padding_medium),
-                top = dimensionResource(
-                id = R.dimen.padding_medium
-            )),
+                top = dimensionResource(id = R.dimen.padding_medium)
+            ),
             thickness = dimensionResource(id = R.dimen.divider_tipis),
             color = Color.DarkGray
-
         )
-        Button(modifier = Modifier.fillMaxWidth(fraction = 1f),
-            // tombol aktif kalau alamat tidak kosong
+
+        // Tombol Submit
+        Button(
+            modifier = Modifier.fillMaxWidth(1f),
             enabled = textAlamat.isNotEmpty(),
             onClick = {
                 nama = textNama
@@ -101,15 +106,34 @@ fun FormDataDiri(modifier: Modifier) {
                 alamat = textAlamat
             }
         ) {
-            Text (text = stringResource(id = R.string.submit))
+            Text(text = stringResource(id = R.string.submit))
         }
+
+        // Divider kedua
         HorizontalDivider(
             modifier = Modifier.padding(
                 bottom = dimensionResource(id = R.dimen.padding_medium),
-                top = dimensionResource(id = R.dimen.padding_medium
-                )),
+                top = dimensionResource(id = R.dimen.padding_medium)
+            ),
             thickness = dimensionResource(id = R.dimen.divider_tipis),
-            color
+            color = Color.DarkGray
         )
+
+        // Kartu hasil input
+        ElevatedCard(
+            elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.Black),
+            modifier = Modifier
+                .height(100.dp)
+                .width(300.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 5.dp, vertical = 15.dp)
+            ) {
+                Text(text = "Nama   : $nama", color = Color.White)
+                Text(text = "Gender : $jenis", color = Color.White)
+                Text(text = "Alamat : $alamat", color = Color.White)
+            }
+        }
     }
 }
